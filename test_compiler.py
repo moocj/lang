@@ -26,3 +26,33 @@ def test_invalid_source_file_is_rejected(tmp_path):
 
     assert process.returncode != 0
     assert process.stdout == "Error: Expected SEMICOLON\n"
+
+def test_compiled_program_adds_correctly(tmp_path):
+    program = "print(1+2);"
+    source_file = tmp_path / "test.lang"
+    source_file.write_text(program, encoding="utf-8")
+    compiler_path = Path("compiler.py")
+    process = subprocess.run([sys.executable, compiler_path.resolve(), source_file], cwd=tmp_path)
+
+    assert process.returncode == 0
+
+    output = tmp_path / "output.exe"
+    process = subprocess.run([output], capture_output=True, text=True)
+
+    assert process.returncode == 0
+    assert process.stdout == "3\n"
+
+def test_compiled_program_multiple_adds_correctly(tmp_path):
+    program = "print(1+2+3);"
+    source_file = tmp_path / "test.lang"
+    source_file.write_text(program, encoding="utf-8")
+    compiler_path = Path("compiler.py")
+    process = subprocess.run([sys.executable, compiler_path.resolve(), source_file], cwd=tmp_path)
+
+    assert process.returncode == 0
+
+    output = tmp_path / "output.exe"
+    process = subprocess.run([output], capture_output=True, text=True)
+
+    assert process.returncode == 0
+    assert process.stdout == "6\n"

@@ -45,3 +45,18 @@ def test_parse_consume():
     assert lparen_token["kind"] == "LEFT_PAREN"
 
     assert parser.position == 2
+
+def test_parse_add_multiple():
+    parsed = parse(tokenize("print(1 + 2 + 3);"))
+    assert parsed == {
+        "kind": "PRINT_STATEMENT",
+        "value": {
+            "kind": "ADD",
+            "left": {
+                    "kind": "ADD",
+                    "left": {"kind": "INTEGER", "text": "1"},
+                    "right": {"kind": "INTEGER", "text": "2"},
+            },
+            "right": {"kind": "INTEGER", "text": "3"},
+        },
+    }

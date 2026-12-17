@@ -24,14 +24,11 @@ with open(file, encoding='utf-8') as f:
 try:
     tokens = tokenize(source_code)
     parsed = parse(tokens)
+    value = generate_expression(parsed["value"])
 except ValueError as e:
     print(f"Error: {e}")
     sys.exit(1)
 
-value = int(parsed["value"]["text"])
-if value > 32767:
-    print("Error: value exceeded 32767")
-    sys.exit(1)
 
 c_statement = fr"""#include <stdio.h> 
 

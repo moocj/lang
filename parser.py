@@ -25,10 +25,11 @@ def parse(tokens):
     integer_token = parser.consume("INTEGER")
     value = integer_token
     next_token = parser.peek()
-    if next_token and next_token["kind"] == "PLUS":
+    while next_token and next_token["kind"] == "PLUS":
         parser.consume("PLUS")
         next_integer_token = parser.consume("INTEGER")
-        value = {"kind": "ADD", "left": integer_token, "right": next_integer_token}
+        value = {"kind": "ADD", "left": value, "right": next_integer_token}
+        next_token = parser.peek()
     parser.consume("RIGHT_PAREN")
     parser.consume("SEMICOLON")
 
