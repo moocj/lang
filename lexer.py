@@ -46,6 +46,12 @@ def tokenize(source):
         elif char == "+":
             tokens.append({"kind": "PLUS", "text": char})
             position += 1
+        elif char == "-":
+            tokens.append({"kind": "MINUS", "text": char})
+            position += 1
+        elif char == "*":
+            tokens.append({"kind": "STAR", "text": char})
+            position += 1
         else:
             raise ValueError(f"Unexpected character {char}")
 

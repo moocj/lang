@@ -14,6 +14,14 @@ def generate_expression(node):
         left = generate_expression(node["left"])
         right = generate_expression(node["right"])
         value = f"({left} + {right})"
+    elif node["kind"] == "SUBTRACT":
+        left = generate_expression(node["left"])
+        right = generate_expression(node["right"])
+        value = f"({left} - {right})"
+    elif node["kind"] == "MULTIPLY":
+        left = generate_expression(node["left"])
+        right = generate_expression(node["right"])
+        value = f"({left} * {right})"
     else:
         raise ValueError(f"{node} is not recognised")
     return str(value)

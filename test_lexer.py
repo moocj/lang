@@ -41,12 +41,20 @@ def test_tokenizer_matches_printer():
 
 def test_tokenizer_on_upper_case_raises():
     with pytest.raises(ValueError):
-        tokens = tokenize("printABC")
+        tokenize("printABC")
 
 def test_tokenizer_on_non_ascii_letters_raises():
     with pytest.raises(ValueError):
-        tokens = tokenize("é")
+        tokenize("é")
 
 def test_tokenizer_recognises_plus():
     tokens = tokenize("2+3")
     assert tokens == [{'kind': 'INTEGER', 'text': '2'}, {'kind': 'PLUS', 'text': '+'}, {'kind': 'INTEGER', 'text': '3'}]
+
+def test_tokenizer_recognises_minus():
+    tokens = tokenize("3-2")
+    assert tokens == [{'kind': 'INTEGER', 'text': '3'}, {'kind': 'MINUS', 'text': '-'}, {'kind': 'INTEGER', 'text': '2'}]
+    
+def test_tokenizer_recognises_star():
+    tokens = tokenize("3*2")
+    assert tokens == [{'kind': 'INTEGER', 'text': '3'}, {'kind': 'STAR', 'text': '*'}, {'kind': 'INTEGER', 'text': '2'}]

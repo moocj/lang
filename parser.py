@@ -15,6 +15,18 @@ class Parser:
         if self.position < len(self.tokens):
             return self.tokens[self.position]
         return None
+    
+    def parse_multiplication(self):
+        value = self.consume("INTEGER")
+        next_token = self.peek() 
+
+        while next_token and next_token["kind"] == "STAR":
+            self.consume("STAR")
+            right = self.consume("INTEGER")
+            value = {"kind": "MULTIPLY", "left": value, "right": right}
+            next_token = self.peek() 
+        
+        return value 
 
 def parse(tokens):
     parser = Parser(tokens)
@@ -22,14 +34,19 @@ def parse(tokens):
     parser.consume("PRINT")
     parser.consume("LEFT_PAREN")
 
-    integer_token = parser.consume("INTEGER")
-    value = integer_token
+    value = parser.parse_multiplication()
     next_token = parser.peek()
-    while next_token and next_token["kind"] == "PLUS":
-        parser.consume("PLUS")
-        next_integer_token = parser.consume("INTEGER")
-        value = {"kind": "ADD", "left": value, "right": next_integer_token}
+    while next_token and next_token["kind"] in ["PLUS", "MINUS"]:
+        if next_token["kind"] == "PLUS":
+            parser.consume("PLUS")
+            right = parser.parse_multiplication()
+            value = {"kind": "ADD", "left": value, "right": right}
+        elif next_token["kind"] == "MINUS":
+            parser.consume("MINUS")
+            right = parser.parse_multiplication()
+            value = {"kind": "SUBTRACT", "left": value, "right": right}
         next_token = parser.peek()
+
     parser.consume("RIGHT_PAREN")
     parser.consume("SEMICOLON")
 

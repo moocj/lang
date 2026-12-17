@@ -60,3 +60,33 @@ def test_parse_add_multiple():
             "right": {"kind": "INTEGER", "text": "3"},
         },
     }
+
+def test_parse_minus_multiple():
+    parsed = parse(tokenize("print(3 - 2 - 1);"))
+    assert parsed == {
+        "kind": "PRINT_STATEMENT",
+        "value": {
+            "kind": "SUBTRACT",
+            "left": {
+                    "kind": "SUBTRACT",
+                    "left": {"kind": "INTEGER", "text": "3"},
+                    "right": {"kind": "INTEGER", "text": "2"},
+            },
+            "right": {"kind": "INTEGER", "text": "1"},
+        },
+    }
+
+def test_parse_star_precedence():
+    parsed = parse(tokenize("print(2 + 3 * 4);"))
+    assert parsed == {
+        "kind": "PRINT_STATEMENT",
+        "value": {
+            "kind": "ADD",
+            "left": {"kind": "INTEGER", "text": "2"},
+            "right": {
+                    "kind": "MULTIPLY",
+                    "left": {"kind": "INTEGER", "text": "3"},
+                    "right": {"kind": "INTEGER", "text": "4"},
+            },
+        },
+    }
