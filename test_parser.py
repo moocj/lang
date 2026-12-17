@@ -1,0 +1,47 @@
+from parser import parse, Parser
+from lexer import tokenize
+import pytest 
+
+def test_parser_on_empty_raises():
+    with pytest.raises(ValueError):
+        parse(tokenize(""))
+    
+def test_parser_on_missing_print_raises():
+    with pytest.raises(ValueError):
+        parse(tokenize("1"))
+
+def test_parser_on_missing_token_raises():
+    with pytest.raises(ValueError):
+        parse(tokenize("print("))
+
+def test_parser_on_print_returns_tree():
+    parsed = parse(tokenize("print(12);"))
+    assert parsed == {'kind': 'PRINT_STATEMENT', 'value': {'kind': 'INTEGER', 'text': '12'}}
+
+def test_parser_on_extra_tokens_raises():
+    with pytest.raises(ValueError):
+        parse(tokenize("print(12);1"))
+    
+def test_parser_add():
+    parsed = parse(tokenize("print(2 + 3);"))
+    assert parsed == {
+        "kind": "PRINT_STATEMENT",
+        "value": {
+            "kind": "ADD",
+            "left": {"kind": "INTEGER", "text": "2"},
+            "right": {"kind": "INTEGER", "text": "3"},
+        },
+    }
+
+def test_parse_consume():
+    parser = Parser(tokenize("print(2);"))
+    # consume the print and the lparen 
+    print_token = parser.consume("PRINT")
+
+    assert print_token["kind"] == "PRINT"
+
+    lparen_token = parser.consume("LEFT_PAREN") 
+
+    assert lparen_token["kind"] == "LEFT_PAREN"
+
+    assert parser.position == 2

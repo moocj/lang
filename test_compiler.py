@@ -1,0 +1,28 @@
+import subprocess
+import sys
+from pathlib import Path 
+
+def test_compiled_program_prints_value(tmp_path):
+    program = "print(42);"
+    source_file = tmp_path / "test.lang"
+    source_file.write_text(program, encoding="utf-8")
+    compiler_path = Path("compiler.py")
+    process = subprocess.run([sys.executable, compiler_path.resolve(), source_file], cwd=tmp_path)
+
+    assert process.returncode == 0
+
+    output = tmp_path / "output.exe" 
+    process = subprocess.run([output], capture_output = True, text=True)
+
+    assert process.returncode == 0
+    assert process.stdout == "42\n"
+
+def test_invalid_source_file_is_rejected(tmp_path):
+    program = "print(42)"
+    source_file = tmp_path / "test.lang"
+    source_file.write_text(program, encoding="utf-8")
+    compiler_path = Path("compiler.py")
+    process = subprocess.run([sys.executable, compiler_path.resolve(), source_file], cwd=tmp_path, capture_output = True, text=True)
+
+    assert process.returncode != 0
+    assert process.stdout == "Error: Expected SEMICOLON\n"
