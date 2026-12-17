@@ -90,3 +90,18 @@ def test_parse_star_precedence():
             },
         },
     }
+
+def test_parse_brackets_precedence():
+    parsed = parse(tokenize("print((2 + 3) * 4);"))
+    assert parsed == {
+        "kind": "PRINT_STATEMENT",
+        "value": {
+            "kind": "MULTIPLY",
+            "left": {
+                    "kind": "ADD",
+                    "left": {"kind": "INTEGER", "text": "2"},
+                    "right": {"kind": "INTEGER", "text": "3"},
+            },
+            "right": {"kind": "INTEGER", "text": "4"},
+        },
+    }
