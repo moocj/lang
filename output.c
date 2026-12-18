@@ -1,6 +1,6 @@
 #include <stdio.h> 
 
 int main(void) {
-    printf("%d\n", ((2 + 3) * 4));
+    printf("%.15g\n", 1.23456789);
     return 0;
 }

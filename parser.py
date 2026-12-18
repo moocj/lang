@@ -51,6 +51,8 @@ class Parser:
             tree = self.parse_expression()
             self.consume("RIGHT_PAREN")
             return tree
+        elif next_token and next_token["kind"] == "FLOAT":
+            return self.consume("FLOAT")
         else:
             return self.consume("INTEGER") 
 

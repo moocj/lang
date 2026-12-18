@@ -17,7 +17,6 @@ def test_read_integer():
     assert digits == "7"
     assert position == 2
 
-
 def test_numbers_with_whitespace_are_tokenized():
     tokens = tokenize("12 54 32")
     assert tokens == [{'kind': 'INTEGER', 'text': '12'}, {'kind': 'INTEGER', 'text': '54'}, {'kind': 'INTEGER', 'text': '32'}]
@@ -58,3 +57,12 @@ def test_tokenizer_recognises_minus():
 def test_tokenizer_recognises_star():
     tokens = tokenize("3*2")
     assert tokens == [{'kind': 'INTEGER', 'text': '3'}, {'kind': 'STAR', 'text': '*'}, {'kind': 'INTEGER', 'text': '2'}]
+
+def test_read_float():
+    tokens = tokenize("12.5")
+    assert tokens == [{"kind": "FLOAT", "text": "12.5"}]
+
+def test_read_invalid_float_raises():
+    with pytest.raises(ValueError):
+        tokenize("12.")
+    

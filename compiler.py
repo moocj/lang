@@ -1,7 +1,8 @@
 import sys 
 import subprocess
 from lexer import tokenize
-from parser import parse 
+from parser import parse
+from type_checker import expression_type 
 
 file = sys.argv[1]
 
@@ -10,6 +11,8 @@ def generate_expression(node):
         value = int(node["text"])
         if value > 32767:
             raise ValueError("Value exceeded 32767")
+    elif node["kind"] == "FLOAT":
+        value = node["text"]
     elif node["kind"] == "ADD":
         left = generate_expression(node["left"])
         right = generate_expression(node["right"])
@@ -33,15 +36,18 @@ try:
     tokens = tokenize(source_code)
     parsed = parse(tokens)
     value = generate_expression(parsed["value"])
+    value_type = expression_type(parsed["value"])
 except ValueError as e:
     print(f"Error: {e}")
     sys.exit(1)
+
+format_type = "d" if value_type == "INTEGER" else ".15g"
 
 
 c_statement = fr"""#include <stdio.h> 
 
 int main(void) {{
-    printf("%d\n", {value});
+    printf("%{format_type}\n", {value});
     return 0;
 }}"""
 
@@ -55,6 +61,5 @@ if process.returncode != 0:
     sys.exit(1)
 else:
     print("The program compiled successfully.")
-
 
 

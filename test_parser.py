@@ -105,3 +105,10 @@ def test_parse_brackets_precedence():
             "right": {"kind": "INTEGER", "text": "4"},
         },
     }
+
+def test_parse_float():
+    parsed = parse(tokenize("print(12.5);"))
+    assert parsed == {
+        "kind": "PRINT_STATEMENT",
+        "value": {"kind": "FLOAT", "text": "12.5"}
+    }

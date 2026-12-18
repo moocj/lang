@@ -55,3 +55,19 @@ def test_compiled_program_multiply_right_precedence(tmp_path):
 def test_compiled_program_multiply_left_precedence(tmp_path):
     program = "print(2 * 3 + 4);"
     assert compile_and_run(tmp_path, program) == "10\n"
+
+def test_compiled_program_float_outputs_correctly(tmp_path):
+    program = "print(1.23);"
+    assert compile_and_run(tmp_path, program) == "1.23\n"
+
+def test_compiled_program_add_int_float_outputs_correctly(tmp_path):
+    program = "print(1 + 2.3);"
+    assert compile_and_run(tmp_path, program) == "3.3\n"
+
+def test_compiled_program_nested_int_float_outputs_correctly(tmp_path):
+    program = "print((1 + 2) * 3.4);"
+    assert compile_and_run(tmp_path, program) == "10.2\n"
+
+def test_compiled_program_long_float_outputs_correctly(tmp_path):
+    program = "print(1.23456789);"
+    assert compile_and_run(tmp_path, program) == "1.23456789\n"
