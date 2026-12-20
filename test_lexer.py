@@ -65,4 +65,7 @@ def test_read_float():
 def test_read_invalid_float_raises():
     with pytest.raises(ValueError):
         tokenize("12.")
-    
+
+def test_read_slash():
+    tokens = tokenize("3/2")
+    assert tokens == [{'kind': 'INTEGER', 'text': '3'}, {'kind': 'SLASH', 'text': '/'}, {'kind': 'INTEGER', 'text': '2'}]

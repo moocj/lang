@@ -25,6 +25,10 @@ def generate_expression(node):
         left = generate_expression(node["left"])
         right = generate_expression(node["right"])
         value = f"({left} * {right})"
+    elif node["kind"] == "DIVIDE":
+        left = generate_expression(node["left"])
+        right = generate_expression(node["right"])
+        value = f"(divide({left}, {right}))"
     else:
         raise ValueError(f"{node} is not recognised")
     return str(value)
@@ -43,8 +47,16 @@ except ValueError as e:
 
 format_type = "d" if value_type == "INTEGER" else ".15g"
 
-
 c_statement = fr"""#include <stdio.h> 
+#include <stdlib.h> 
+
+double divide(double numerator, double denominator) {{
+    if (denominator == 0) {{
+        fprintf(stderr, "Error: division by zero\n");
+        exit(1);
+    }}
+    return numerator / denominator;
+}}
 
 int main(void) {{
     printf("%{format_type}\n", {value});

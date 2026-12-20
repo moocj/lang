@@ -71,3 +71,41 @@ def test_compiled_program_nested_int_float_outputs_correctly(tmp_path):
 def test_compiled_program_long_float_outputs_correctly(tmp_path):
     program = "print(1.23456789);"
     assert compile_and_run(tmp_path, program) == "1.23456789\n"
+
+def test_compiled_program_division_outputs_correctly(tmp_path):
+    program = "print(3/2);"
+    assert compile_and_run(tmp_path, program) == "1.5\n"
+
+def test_compiled_program_multiplication_division_outputs_correctly(tmp_path):
+    program = "print(12 / 3 * 2);"
+    assert compile_and_run(tmp_path, program) == "8\n"
+
+def test_compiled_program_division_by_zero_errors_correctly(tmp_path):
+    program = "print(3/0);"
+    source_file = tmp_path / "test.lang"
+    source_file.write_text(program, encoding="utf-8")
+    compiler_path = Path("compiler.py")
+    process = subprocess.run([sys.executable, compiler_path.resolve(), source_file], cwd=tmp_path)
+
+    assert process.returncode == 0
+
+    output = tmp_path / "output.exe" 
+    process = subprocess.run([output], capture_output = True, text=True)
+
+    assert process.returncode == 1
+    assert process.stderr == "Error: division by zero\n"
+
+def test_compiled_program_division_by_zero_expression_errors_correctly(tmp_path):
+    program = "print(3/(1-1));"
+    source_file = tmp_path / "test.lang"
+    source_file.write_text(program, encoding="utf-8")
+    compiler_path = Path("compiler.py")
+    process = subprocess.run([sys.executable, compiler_path.resolve(), source_file], cwd=tmp_path)
+
+    assert process.returncode == 0
+
+    output = tmp_path / "output.exe" 
+    process = subprocess.run([output], capture_output = True, text=True)
+
+    assert process.returncode == 1
+    assert process.stderr == "Error: division by zero\n"

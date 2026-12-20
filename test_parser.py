@@ -112,3 +112,14 @@ def test_parse_float():
         "kind": "PRINT_STATEMENT",
         "value": {"kind": "FLOAT", "text": "12.5"}
     }
+
+def test_parse_division():
+    parsed = parse(tokenize("print(3/2);"))
+    assert parsed == {
+        "kind": "PRINT_STATEMENT",
+        "value": {
+            "kind": "DIVIDE",
+            "left": {"kind": "INTEGER", "text": "3"},
+            "right": {"kind": "INTEGER", "text": "2"},
+        },
+    }

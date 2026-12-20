@@ -20,11 +20,16 @@ class Parser:
         value = self.parse_primary()
         next_token = self.peek() 
 
-        while next_token and next_token["kind"] == "STAR":
-            self.consume("STAR")
-            right = self.parse_primary()
-            value = {"kind": "MULTIPLY", "left": value, "right": right}
-            next_token = self.peek() 
+        while next_token and next_token["kind"] in ["STAR", "SLASH"]:
+            if next_token["kind"] == "STAR":
+                self.consume("STAR")
+                right = self.parse_primary()
+                value = {"kind": "MULTIPLY", "left": value, "right": right}
+            elif next_token["kind"] == "SLASH":
+                self.consume("SLASH")
+                right = self.parse_primary()
+                value = {"kind": "DIVIDE", "left": value, "right": right}
+            next_token = self.peek()
         
         return value 
     
