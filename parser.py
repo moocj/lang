@@ -68,20 +68,23 @@ class Parser:
             return {"kind": "NEGATE", "operand": self.parse_unary()}
         return self.parse_primary() 
 
+    def parse_statement(self):
+        self.consume("PRINT")
+        self.consume("LEFT_PAREN")
+
+        value = self.parse_expression()
+
+        self.consume("RIGHT_PAREN")
+        self.consume("SEMICOLON")
+    
+        return {"kind": "PRINT_STATEMENT", "value": value}
 
 
 def parse(tokens):
     parser = Parser(tokens)
+    statements = []
 
-    parser.consume("PRINT")
-    parser.consume("LEFT_PAREN")
-
-    value = parser.parse_expression()
-
-    parser.consume("RIGHT_PAREN")
-    parser.consume("SEMICOLON")
-
-    if len(parser.tokens) != parser.position:
-        raise ValueError("Unexpected extra tokens at the end.")
+    while parser.peek():
+        statements.append(parser.parse_statement())
     
-    return {"kind": "PRINT_STATEMENT", "value": value}
+    return {"kind": "PROGRAM", "statements": statements}

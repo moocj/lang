@@ -17,29 +17,29 @@ def test_invalid_expression_type_raises():
         expression_type(tokenize("abc")[0])
 
 def test_expression_type_add_int_float():
-    result = expression_type(parse(tokenize("print(1 + 2.0);"))["value"])
+    result = expression_type(parse(tokenize("print(1 + 2.0);"))["statements"][0]["value"])
     assert result == "FLOAT"
 
 def test_expression_type_add_float_int():
-    result = expression_type(parse(tokenize("print(1.0 + 2);"))["value"])
+    result = expression_type(parse(tokenize("print(1.0 + 2);"))["statements"][0]["value"])
     assert result == "FLOAT"
 
 def test_expression_type_add_int_int():
-    result = expression_type(parse(tokenize("print(1 + 2);"))["value"])
+    result = expression_type(parse(tokenize("print(1 + 2);"))["statements"][0]["value"])
     assert result == "INTEGER"
 
 def test_expression_type_subtract_int_float():
-    result = expression_type(parse(tokenize("print(2 - 1.0);"))["value"])
+    result = expression_type(parse(tokenize("print(2 - 1.0);"))["statements"][0]["value"])
     assert result == "FLOAT"
 
 def test_expression_type_multiply_int_float():
-    result = expression_type(parse(tokenize("print(1 * 2.0);"))["value"])
+    result = expression_type(parse(tokenize("print(1 * 2.0);"))["statements"][0]["value"])
     assert result == "FLOAT"
 
 def test_expression_type_divide_int():
-    result = expression_type(parse(tokenize("print(3/2);"))["value"])
+    result = expression_type(parse(tokenize("print(3/2);"))["statements"][0]["value"])
     assert result == "FLOAT"
 
 def test_expression_type_negated_float():
-    result = expression_type(parse(tokenize("print(-1.5);"))["value"])
+    result = expression_type(parse(tokenize("print(-1.5);"))["statements"][0]["value"])
     assert result == "FLOAT"

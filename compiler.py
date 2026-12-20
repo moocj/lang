@@ -42,13 +42,17 @@ with open(file, encoding='utf-8') as f:
 try:
     tokens = tokenize(source_code)
     parsed = parse(tokens)
-    value = generate_expression(parsed["value"])
-    value_type = expression_type(parsed["value"])
+    generated_statements = []
+    for statement in parsed["statements"]:
+        value = generate_expression(statement["value"])
+        value_type = expression_type(statement["value"])
+        format_type = "d" if value_type == "INTEGER" else ".15g"
+        generated_statements.append(fr"""printf("%{format_type}\n", {value});""")
 except ValueError as e:
     print(f"Error: {e}")
     sys.exit(1)
 
-format_type = "d" if value_type == "INTEGER" else ".15g"
+print_statements = "\n".join(generated_statements)
 
 c_statement = fr"""#include <stdio.h> 
 #include <stdlib.h> 
@@ -62,7 +66,7 @@ double divide(double numerator, double denominator) {{
 }}
 
 int main(void) {{
-    printf("%{format_type}\n", {value});
+    {print_statements}
     return 0;
 }}"""
 

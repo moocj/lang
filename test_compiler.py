@@ -20,6 +20,10 @@ def test_compiled_program_prints_value(tmp_path):
     program = "print(42);"
     assert compile_and_run(tmp_path, program) == "42\n"
 
+def test_compiled_program_prints_multiple_statements_in_order(tmp_path):
+    program = "print(1); print(2);"
+    assert compile_and_run(tmp_path, program) == "1\n2\n"
+
 def test_invalid_source_file_is_rejected(tmp_path):
     program = "print(42)"
     source_file = tmp_path / "test.lang"
@@ -118,3 +122,7 @@ def test_compiled_program_negated_outputs_correctly(tmp_path):
 def test_compiled_program_negated_expression_outputs_correctly(tmp_path):
     program = "print(-(2 + 3));"
     assert compile_and_run(tmp_path, program) == "-5\n"
+
+def test_compiled_empty_program_does_nothing(tmp_path):
+    program = ""
+    assert compile_and_run(tmp_path, program) == ""
