@@ -12,6 +12,8 @@ def expression_type(node):
         # check both left and right to ensure they are valid types
         left, right = expression_type(node["left"]), expression_type(node["right"])
         return "FLOAT"
+    elif node["kind"] == "NEGATE":
+        return expression_type(node["operand"])
     else:
         raise ValueError("Type is not recognised")
 

@@ -17,17 +17,17 @@ class Parser:
         return None
     
     def parse_multiplication(self):
-        value = self.parse_primary()
+        value = self.parse_unary()
         next_token = self.peek() 
 
         while next_token and next_token["kind"] in ["STAR", "SLASH"]:
             if next_token["kind"] == "STAR":
                 self.consume("STAR")
-                right = self.parse_primary()
+                right = self.parse_unary()
                 value = {"kind": "MULTIPLY", "left": value, "right": right}
             elif next_token["kind"] == "SLASH":
                 self.consume("SLASH")
-                right = self.parse_primary()
+                right = self.parse_unary()
                 value = {"kind": "DIVIDE", "left": value, "right": right}
             next_token = self.peek()
         
@@ -60,6 +60,14 @@ class Parser:
             return self.consume("FLOAT")
         else:
             return self.consume("INTEGER") 
+    
+    def parse_unary(self):
+        next_token = self.peek() 
+        if next_token and next_token["kind"] == "MINUS":
+            self.consume("MINUS")
+            return {"kind": "NEGATE", "operand": self.parse_unary()}
+        return self.parse_primary() 
+
 
 
 def parse(tokens):

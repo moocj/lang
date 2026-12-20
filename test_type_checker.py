@@ -39,3 +39,7 @@ def test_expression_type_multiply_int_float():
 def test_expression_type_divide_int():
     result = expression_type(parse(tokenize("print(3/2);"))["value"])
     assert result == "FLOAT"
+
+def test_expression_type_negated_float():
+    result = expression_type(parse(tokenize("print(-1.5);"))["value"])
+    assert result == "FLOAT"

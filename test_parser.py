@@ -123,3 +123,14 @@ def test_parse_division():
             "right": {"kind": "INTEGER", "text": "2"},
         },
     }
+
+def test_parse_negative_number():
+    parsed = parse(tokenize("print(-2 + 3);"))
+    assert parsed == {
+        "kind": "PRINT_STATEMENT",
+        "value": {
+            "kind": "ADD",
+            "left": {"kind": "NEGATE", "operand": {"kind": "INTEGER", "text": "2"}},
+            "right": {"kind": "INTEGER", "text": "3"},
+        },
+    }

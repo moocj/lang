@@ -29,6 +29,9 @@ def generate_expression(node):
         left = generate_expression(node["left"])
         right = generate_expression(node["right"])
         value = f"(divide({left}, {right}))"
+    elif node["kind"] == "NEGATE":
+        operand = generate_expression(node["operand"])
+        value = f"((-{operand}))"
     else:
         raise ValueError(f"{node} is not recognised")
     return str(value)

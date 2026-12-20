@@ -109,3 +109,12 @@ def test_compiled_program_division_by_zero_expression_errors_correctly(tmp_path)
 
     assert process.returncode == 1
     assert process.stderr == "Error: division by zero\n"
+
+def test_compiled_program_negated_outputs_correctly(tmp_path):
+    program = "print(-2 + 3);"
+    assert compile_and_run(tmp_path, program) == "1\n"
+
+
+def test_compiled_program_negated_expression_outputs_correctly(tmp_path):
+    program = "print(-(2 + 3));"
+    assert compile_and_run(tmp_path, program) == "-5\n"
