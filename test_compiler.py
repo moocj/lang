@@ -126,3 +126,7 @@ def test_compiled_program_negated_expression_outputs_correctly(tmp_path):
 def test_compiled_empty_program_does_nothing(tmp_path):
     program = ""
     assert compile_and_run(tmp_path, program) == ""
+
+def test_compiled_program_int_float_outputs_correctly(tmp_path):
+    program = "print(1); print(2.5);"
+    assert compile_and_run(tmp_path, program) == "1\n2.5\n"
